@@ -1,0 +1,181 @@
+:root {
+  --background: oklch(0.97 0 0);
+  --foreground: oklch(0.2 0 0);
+  --surface: oklch(1 0 0);
+  --muted: oklch(0.48 0 0);
+  --border: oklch(0.91 0 0);
+  --accent: oklch(0.2 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --radius: 16px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.15 0 0);
+    --foreground: oklch(0.97 0 0);
+    --surface: oklch(0.21 0 0);
+    --muted: oklch(0.72 0 0);
+    --border: oklch(0.3 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.18 0 0);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+a { color: inherit; }
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+
+main { flex: 1; }
+
+/* 소개 */
+.hero {
+  text-align: center;
+  padding: 56px 0 24px;
+}
+
+.hero h1 {
+  font-size: clamp(24px, 6.4vw, 32px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+
+/* 앱 화면 예시: 앱의 라이트 테마 색을 그대로 쓴다 */
+.phone {
+  --p-bg: oklch(0.97 0 0);
+  --p-fg: oklch(0.2 0 0);
+  --p-surface: oklch(1 0 0);
+  --p-muted: oklch(0.48 0 0);
+  --p-default: oklch(0.945 0 0);
+  --p-success: oklch(0.5 0.14 150);
+  --p-success-soft: oklch(0.96 0.03 150);
+  width: min(320px, 86vw);
+  margin: 48px auto 0;
+  padding: 20px 14px 24px;
+  border-radius: 40px;
+  border: 8px solid oklch(0.12 0 0);
+  background: var(--p-bg);
+  color: var(--p-fg);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 0 0 1px var(--border), 0 24px 48px -24px oklch(0 0 0 / 0.35);
+}
+
+.phone-title { text-align: center; font-weight: 600; font-size: 15px; padding-bottom: 4px; }
+
+.m-product { display: flex; align-items: center; gap: 12px; padding: 4px 4px 6px; }
+.m-thumb { width: 48px; height: 48px; border-radius: 12px; background: var(--p-default); flex: none; }
+.m-name { font-weight: 700; font-size: 17px; }
+.m-sub { font-size: 13px; color: var(--p-muted); }
+
+.m-card { background: var(--p-surface); border-radius: var(--radius); padding: 14px; }
+
+.m-tabs { display: flex; gap: 4px; background: var(--p-default); border-radius: 12px; padding: 3px; font-size: 13px; }
+.m-tabs span { flex: 1; text-align: center; padding: 6px 0; color: var(--p-muted); border-radius: 10px; }
+.m-tabs .on { background: var(--p-surface); color: var(--p-fg); font-weight: 600; }
+
+.m-input {
+  margin-top: 10px;
+  background: var(--p-default);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+.m-input span { color: var(--p-muted); }
+
+.m-win { background: var(--p-success-soft); }
+.m-headline { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 20px; color: var(--p-success); }
+.m-headline svg { width: 22px; height: 22px; }
+
+.m-price { font-weight: 700; font-size: 20px; }
+
+/* 문서 */
+.doc h1 { font-size: 26px; letter-spacing: -0.02em; margin: 40px 0 16px; }
+.doc h2 { font-size: 18px; margin: 36px 0 8px; }
+.doc p, .doc li { color: var(--foreground); }
+.doc .muted { color: var(--muted); }
+.doc ul { padding-left: 20px; }
+
+.table-wrap { overflow-x: auto; }
+
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.doc th, .doc td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc th { font-weight: 600; white-space: nowrap; }
+
+.faq dt { font-weight: 600; margin-top: 16px; }
+.faq dd { margin: 4px 0 0; color: var(--muted); }
+
+footer {
+  margin-top: 64px;
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+footer a { text-decoration: none; }
